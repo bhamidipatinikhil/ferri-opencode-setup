@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "packageVersion": "0.3.7",
+  "packageVersion": "0.3.8",
   "files": {
     "references/schemas.md": "26435ab9ae57532670e4e8cebca684331c40deddd8ad9cdbcc09e522e5dc901e",
     "templates/eval-review.html": "ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452",
