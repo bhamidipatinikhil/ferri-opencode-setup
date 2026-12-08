@@ -1,5 +1,5 @@
 ---
-model: mistral/zai-glm-5-3-flash#max
+model: opencode_go/deepseek-v4.1-flash
 mode: primary
 ---
 

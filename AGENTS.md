@@ -50,7 +50,8 @@ Before claiming completion: run the tests/build, inspect the diff, and confirm t
 ## Subagent invocation (OpenCode, incl. superpowers agent mode)
 
 `subagent` requires `description` + `agent` + `prompt` (plus optional `model`, `sessionID`). Never omit `description` — it is a required key.
-Valid `agent` values here include `explore` (read-only recon), `general` (general-purpose worker), `explorer`, `code-explorer`, `code-architect`, `fixer`, `oracle`, `superpowers-spec-writer`, `superpowers-plan-writer`, `superpowers-implementer`, `superpowers-code-reviewer`, `designer`, `code-reviewer`, `orchestrator`.
+Valid `agent` values for the `subagent` tool (mode `subagent` only): `explore` (read-only recon), `general` (general-purpose worker), `explorer`, `code-explorer`, `code-architect`, `fixer`, `oracle`, `superpowers-spec-writer`, `superpowers-plan-writer`, `superpowers-implementer`, `superpowers-code-reviewer`.
+Session-switchable primary agents (switch the session's agent, do NOT dispatch via `subagent`): `superpowers`, `orchestrator`, `designer`, `code-reviewer`.
 Mapping from Claude Code / superpowers prompts: `general-purpose` → `general`; `Explore` → `explore`. Always pass `description` (short, e.g. "Inventory lesson-studio vs pitch") alongside `agent` and `prompt`.
 
 ## Style
