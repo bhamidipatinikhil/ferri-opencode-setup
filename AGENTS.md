@@ -35,6 +35,12 @@ Before claiming completion: run the tests/build, inspect the diff, and confirm t
 
 `bd` (beads) is installed at `~/.local/bin/bd`. Use it for issue tracking in projects that have a `.beads/` directory (`bd ready`, `bd create`, `bd update <id> --claim`, `bd close <id>`); otherwise track the plan in a markdown file.
 
+## Subagent invocation (OpenCode, incl. superpowers agent mode)
+
+`subagent` requires `description` + `agent` + `prompt` (plus optional `model`, `sessionID`). Never omit `description` — it is a required key.
+Valid `agent` values here include `explore` (read-only recon), `general` (general-purpose worker), `explorer`, `code-explorer`, `code-architect`, `fixer`, `oracle`, `superpowers-spec-writer`, `superpowers-plan-writer`, `superpowers-implementer`, `superpowers-code-reviewer`, `designer`, `code-reviewer`, `orchestrator`.
+Mapping from Claude Code / superpowers prompts: `general-purpose` → `general`; `Explore` → `explore`. Always pass `description` (short, e.g. "Inventory lesson-studio vs pitch") alongside `agent` and `prompt`.
+
 ## Style
 
 Be concise and direct. No filler, no restating the question. Show file paths and evidence.
