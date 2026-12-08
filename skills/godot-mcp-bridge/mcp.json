@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "godot-mcp-bridge": {
+      "command": "/home/nikhil/.local/share/gamedev-mcp/bin/godot-mcp-bridge",
+      "args": [],
+      "includeTools": ["*"]
+    }
+  }
+}

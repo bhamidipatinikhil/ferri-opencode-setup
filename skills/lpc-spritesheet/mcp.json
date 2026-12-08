@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lpc-spritesheet": {
+      "command": "/home/nikhil/.local/share/gamedev-mcp/bin/lpc-spritesheet-mcp",
+      "args": [],
+      "includeTools": ["*"]
+    }
+  }
+}

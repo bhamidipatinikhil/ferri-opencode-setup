@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vfxsmith": {
+      "type": "http",
+      "url": "https://vfxsmith.com/mcp",
+      "includeTools": ["*"]
+    }
+  }
+}

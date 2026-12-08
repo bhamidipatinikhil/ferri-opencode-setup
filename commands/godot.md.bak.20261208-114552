@@ -1,0 +1,8 @@
+---
+description: Do a Godot task with the Godot skill pack
+---
+Work on this Godot task. Load the relevant `godot*` skill first, then follow it.
+
+Rules: GDScript 2.0 with strict static typing, Godot 4.7+ APIs, signals over hard references, `TileMapLayer` not `TileMap`. If the `godot-ai` MCP is configured in this project, prefer it for live scene/node edits; otherwise edit files directly.
+
+$ARGUMENTS

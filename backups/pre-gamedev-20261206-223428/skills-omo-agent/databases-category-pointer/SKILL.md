@@ -1,0 +1,28 @@
+---
+name: databases-category-pointer
+description: "Pointer to a library of 3 specialized Databases skills. Use when working on databases-related tasks."
+risk: none
+---
+
+# Databases Capability Library 🎯
+
+This is a **pointer skill**. The 3 specialized Databases skills are stored in a hidden vault to keep your startup context minimal.
+
+## Available skills in this category
+
+- **drizzle-migration-conflict** — Diagnose, repair, and prevent Drizzle Kit migration conflicts involving generated SQL, snapshots, journals, merge queues, and team workflows.
+- **pixeltable** — Build Pixeltable apps in app.py with tables, computed columns, embedding search, and HTTP routes. Use for RAG, media pipelines, and tool-calling agents.
+- **weaviate** — Search, query, inspect, create, and import data into Weaviate vector database collections using official scripts and references.
+
+## How to load a skill
+
+1. Identify the skill name above matching your task.
+2. Use `read` to load its `SKILL.md` from the vault:
+   `/home/nikhil/.config/opencode/skill-libraries/databases/<skill-name>/SKILL.md`
+3. Follow those instructions to complete the request.
+
+**Vault path:** `/home/nikhil/.config/opencode/skill-libraries/databases`
+
+> Do not guess best practices — always read from the vault first.
+
+> ⚠️ **Anti-loop guard**: Do NOT invoke skills recursively or check for applicable skills before every response. Each skill should be loaded at most once per user request. If you have already identified and loaded the relevant skill for this task, proceed with execution — do not re-scan for skills.

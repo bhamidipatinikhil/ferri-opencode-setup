@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tiled-mcp-pro": {
+      "command": "/home/nikhil/.local/share/gamedev-mcp/bin/tiled-mcp-pro",
+      "args": [],
+      "env": { "TILED_PROJECT_DIR": "/home/nikhil/.local/share/gamedev-mcp/tiled-projects" },
+      "includeTools": ["*"]
+    }
+  }
+}

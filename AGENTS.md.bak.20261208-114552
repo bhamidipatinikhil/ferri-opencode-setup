@@ -1,0 +1,34 @@
+# Global agent rules
+
+## Model routing (Go plan primary)
+
+- Main chat: `opencode_go/muse-spark-1.3-contributor`.
+- Small/background tasks: `opencode_go/hy4-flash`.
+- Hard reasoning (architecture, debugging, security review): `opencode_go/deepseek-v4.1-flash`.
+- Whole-repo / very long context: `opencode_go/subq-savant-1.4-free`.
+- Orchestration and fast implementation: `opencode_go/beam-contributor`.
+- Bulk or throwaway text: `opencode_go/iceman-contributor-free`.
+- Quick edits / second opinion: `commandcode/stealth/tinsel-alpha:free`.
+- Tool-heavy agent work: `commandcode/recursive/flint-v1.1:free`.
+- Commandcode pool is secondary; use it only when the Go pool is rate-limited or the task needs it.
+
+Effort discipline: keep background work (titles, summaries, search, observers) at the lowest effort; reserve high/max effort for planning, hard debugging, and review.
+
+## Privacy
+
+Contributor and stealth models train on their inputs and have no zero-data-retention guarantee. Never send API keys, credentials, or sensitive third-party code to them. For sensitive work, prefer a non-contributor model or redact first.
+
+## Verification
+
+Before claiming completion: run the tests/build, inspect the diff, and confirm the output. Evidence before assertions. Never leave TODO stubs, skipped tests, or unimplemented branches and call the work done.
+
+## Godot / game development
+
+- Target Godot 4.7+ with GDScript 2.0 as the primary language (C# secondary).
+- GDScript: strict static typing on every variable, parameter, and return type; `snake_case` functions/variables, `PascalCase` classes; signals ("call down, signal up"); `TileMapLayer` not `TileMap`; `FileAccess`/`DirAccess` not `File`/`Directory`; `await` not `yield`; `signal.emit()` not `emit_signal`.
+- Use the `godot-ai` MCP for live editor operations (scenes, nodes, signals) when it is configured in the project; use the Godot skills for code patterns.
+- Keep the `godot-lsp-bridge` LSP for `.gd` and `.gdshader`.
+
+## Style
+
+Be concise and direct. No filler, no restating the question. Show file paths and evidence.

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "preset": "ferri",
+  "presets": {
+    "openai": {
+      "orchestrator": {
+        "model": "openai/gpt-6.1-sol",
+        "variant": "medium",
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "openai/gpt-6.1-sol",
+        "variant": "high",
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": "openai/gpt-6-luna",
+        "variant": "low",
+        "skills": []
+      },
+      "designer": {
+        "model": "openai/gpt-6-luna",
+        "variant": "medium",
+        "skills": []
+      },
+      "fixer": {
+        "model": "openai/gpt-6.1-sol",
+        "variant": "low",
+        "skills": []
+      }
+    },
+    "opencode-go": {
+      "orchestrator": {
+        "model": "opencode-go/minimax-m3",
+        "variant": "thinking",
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "opencode-go/qwen3.7-max",
+        "variant": "max",
+        "skills": [
+          "simplify",
+          "codebase-design",
+          "domain-modeling",
+          "diagnosing-bugs",
+          "security-review",
+          "sharp-edges"
+        ]
+      },
+      "explorer": {
+        "model": "opencode-go/deepseek-v4-flash",
+        "variant": "high",
+        "skills": [
+          "research"
+        ]
+      },
+      "designer": {
+        "model": "opencode-go/kimi-k2.7-code",
+        "skills": [
+          "frontend-design",
+          "ai-slop",
+          "browser"
+        ]
+      },
+      "fixer": {
+        "model": "opencode-go/deepseek-v4-flash",
+        "variant": "high",
+        "skills": [
+          "tdd",
+          "codebase-design"
+        ]
+      },
+      "observer": {
+        "model": "opencode-go/mimo-v2.5",
+        "skills": []
+      }
+    },
+    "ferri": {
+      "designer": {
+        "model": "opencode-go/claude-haiku-5-5",
+        "variant": "max"
+      },
+      "fixer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high"
+      },
+      "oracle": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "max"
+      },
+      "explorer": {
+        "model": "opencode-go/hungerg-free"
+      },
+      "observer": {
+        "model": "opencode-go/mimo-v2.6-flash"
+      },
+      "orchestrator": {
+        "model": "opencode-go/minimax-m3.1-flash",
+        "variant": "high"
+      },
+      "council": {
+        "model": "opencode-go/qwen3.7-plus",
+        "variant": "high"
+      },
+      "councillor": {
+        "model": "opencode-go/gpt-6-luna",
+        "variant": "high"
+      }
+    }
+  }
+}

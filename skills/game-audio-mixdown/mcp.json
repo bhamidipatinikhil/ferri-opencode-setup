@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "mixdown": {
+      "command": "/home/nikhil/.local/share/gamedev-mcp/bin/mixdown-mcp",
+      "args": ["/home/nikhil/.local/share/gamedev-mcp/sfx-workspace"],
+      "includeTools": ["*"]
+    }
+  }
+}

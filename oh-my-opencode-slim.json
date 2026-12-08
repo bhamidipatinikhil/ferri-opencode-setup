@@ -1,0 +1,102 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "preset": "go-daily",
+  "presets": {
+    "go-daily": {
+      "orchestrator": {
+        "model": "opencode_go/beam-contributor",
+        "variant": "high",
+        "skills": ["*"]
+      },
+      "oracle": {
+        "model": "opencode_go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": ["simplify", "codebase-design", "domain-modeling", "diagnosing-bugs", "security-review", "sharp-edges"]
+      },
+      "designer": {
+        "model": "opencode_go/deepseek-v4.1-flash",
+        "variant": "medium",
+        "skills": ["frontend-design", "ai-slop", "browser"]
+      },
+      "explorer": {
+        "model": "opencode_go/hy4-flash",
+        "variant": "low",
+        "skills": ["research"]
+      },
+      "fixer": {
+        "model": "opencode_go/muse-spark-1.3-contributor",
+        "variant": "medium",
+        "skills": ["tdd", "codebase-design"]
+      },
+      "observer": {
+        "model": "opencode_go/hy4-flash",
+        "variant": "off",
+        "skills": []
+      }
+    },
+    "go-deep": {
+      "orchestrator": {
+        "model": "opencode_go/deepseek-v4.1-flash",
+        "variant": "max",
+        "skills": ["*"]
+      },
+      "oracle": {
+        "model": "opencode_go/subq-savant-1.4-free",
+        "variant": "high",
+        "skills": ["simplify", "codebase-design", "domain-modeling", "diagnosing-bugs", "security-review", "sharp-edges"]
+      },
+      "designer": {
+        "model": "opencode_go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": ["frontend-design", "ai-slop", "browser"]
+      },
+      "explorer": {
+        "model": "opencode_go/subq-savant-1.4-free",
+        "variant": "medium",
+        "skills": ["research"]
+      },
+      "fixer": {
+        "model": "opencode_go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": ["tdd", "codebase-design"]
+      },
+      "observer": {
+        "model": "opencode_go/hy4-flash",
+        "variant": "off",
+        "skills": []
+      }
+    },
+    "goat-burst": {
+      "orchestrator": {
+        "model": "commandcode/recursive/flint-v1.1:free",
+        "variant": "high",
+        "skills": ["*"]
+      },
+      "oracle": {
+        "model": "commandcode/subquadratic/subq-savant-1.4",
+        "variant": "high",
+        "skills": ["simplify", "codebase-design", "domain-modeling", "diagnosing-bugs", "security-review", "sharp-edges"]
+      },
+      "designer": {
+        "model": "commandcode/deepseek/deepseek-v4.1-flash",
+        "variant": "medium",
+        "skills": ["frontend-design", "ai-slop", "browser"]
+      },
+      "explorer": {
+        "model": "commandcode/tencent/hy4-flash",
+        "variant": "low",
+        "skills": ["research"]
+      },
+      "fixer": {
+        "model": "commandcode/stealth/tinsel-alpha:free",
+        "variant": "low",
+        "skills": ["tdd", "codebase-design"]
+      },
+      "observer": {
+        "model": "commandcode/tencent/hy4-flash",
+        "variant": "off",
+        "skills": []
+      }
+    }
+  }
+}

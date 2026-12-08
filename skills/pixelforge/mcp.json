@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pixelforge": {
+      "command": "/home/nikhil/.local/share/gamedev-mcp/bin/pixelforge-mcp",
+      "args": [],
+      "includeTools": ["*"]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "plugins": [
+    "opencode-skills-collection@latest",
+    "opencode-skill-creator",
+    "opencode-skills-tui",
+    "opencode-dir-tree-tui",
+    "opencode-agent-memory",
+    "opencode-mem@latest",
+    "oh-my-opencode-slim"
+  ]
+}
