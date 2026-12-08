@@ -12,6 +12,18 @@
 - Tool-heavy agent work: `commandcode/recursive/flint-v1.1:free`.
 - Commandcode pool is secondary; use it only when the Go pool is rate-limited or the task needs it.
 
+## Superpowers agent mode (pins — only these models)
+
+- `superpowers` (primary): `opencode_go/muse-spark-1.3-contributor`.
+- `superpowers-spec-writer`: `opencode_go/beam-contributor`.
+- `superpowers-plan-writer`: `opencode_go/deepseek-v4.1-flash`.
+- `superpowers-implementer`: `opencode_go/beam-contributor`.
+- `superpowers-code-reviewer`: `opencode_go/deepseek-v4.1-flash`.
+- `explore`: `opencode_go/hy4-flash`.
+- `general`: `opencode_go/beam-contributor`.
+- Goat-pool fallback (rate-limit only, same session rule — do not mix providers mid-session): `commandcode/stealth/tinsel-alpha:free`, `commandcode/recursive/flint-v1.1:free`, `commandcode/reflection/beam-contributor:free` (= Beam 1.0 Contributor), `commandcode/subquadratic/subq-savant-1.4` (= SubQ Savant 1.4), `commandcode/deepseek/deepseek-v4.1-flash` (= DeepSeek V4.1 Flash; no `1017` variant exists in either provider list, mapped to base `deepseek-v4.1-flash`).
+- `superpowers` primary may dispatch subagents `superpowers-spec-writer`, `superpowers-plan-writer`, `superpowers-implementer`, `superpowers-code-reviewer`, `explore`, `general` (all other subagents denied).
+
 Effort discipline: keep background work (titles, summaries, search, observers) at the lowest effort; reserve high/max effort for planning, hard debugging, and review.
 
 ## Privacy

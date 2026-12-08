@@ -2,7 +2,7 @@
 description: Superpowers-driven agent. Brainstorms with you, then delegates spec
   writing, planning, implementation, and implementation review to specialized
   subagents. Enforces the bundled skill-first workflow.
-model: commandcode/deepseek/deepseek-v4.1-flash#max
+model: opencode_go/muse-spark-1.3-contributor
 mode: primary
 color: "#8b5cf6"
 permissions:
@@ -83,6 +83,12 @@ permissions:
     effect: allow
   - action: subagent
     resource: superpowers-code-reviewer
+    effect: allow
+  - action: subagent
+    resource: explore
+    effect: allow
+  - action: subagent
+    resource: general
     effect: allow
 ---
 

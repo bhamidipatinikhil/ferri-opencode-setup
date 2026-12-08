@@ -2,6 +2,7 @@
 name: explore
 description: Read-only codebase exploration. Use for inventorying files, tracing execution paths, and answering what-exists questions. Returns file paths and findings with no code changes.
 mode: subagent
+model: opencode_go/hy4-flash
 permission:
   read: allow
   glob: allow

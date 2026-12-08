@@ -1,7 +1,7 @@
 ---
 name: superpowers-plan-writer
 description: Writes the implementation plan from an approved spec. Invoked by the superpowers primary agent after the user confirms the spec.
-model: anthropic/claude-opus-4-7
+model: opencode_go/deepseek-v4.1-flash
 mode: subagent
 hidden: true
 permission:

@@ -2,6 +2,7 @@
 name: general
 description: General-purpose worker. Use for design checks, research synthesis, and bounded implementation tasks that do not match a specialized agent.
 mode: subagent
+model: opencode_go/beam-contributor
 permission:
   read: allow
   glob: allow
