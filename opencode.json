@@ -97,7 +97,10 @@
       },
       "camoufox": {
         "type": "local",
-        "command": ["npx", "-y", "camoufox-mcp-server@latest"]
+        "command": ["npx", "-y", "camoufox-mcp-server@latest"],
+        "environment": {
+          "LD_LIBRARY_PATH": "/home/nikhil/.nix-profile/lib:/run/current-system/sw/lib"
+        }
       }
     }
   },
