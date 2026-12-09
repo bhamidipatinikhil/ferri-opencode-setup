@@ -65,7 +65,7 @@ Rules: Go pool first; CommandCode only when Go is rate-limited or the task needs
 
 Full server details: `game-studio-director/references/toolchain.md`. Row-level mapping: `references/universal-routing.md`.
 
-- **Always available (global):** `tiled-mcp-pro`, `lpc-spritesheet`, `mixdown`, `pixelforge`, `playwright`, `browsermcp`, `donsetch`/`exa`, `context7`.
+- **Always available (global):** `tiled-mcp-pro`, `lpc-spritesheet`, `mixdown`, `pixelforge`, `playwright`, `browsermcp`, `camoufox`, `donsetch`/`exa`, `context7`, `websearch` (SearXNG-backed once `SEARXNG_URL` is set; else built-in default provider).
 - **godot-mcp-bridge / godot-mcp** — live editor ops. Disabled globally; enable per Godot project (project `opencode.json` override) with addon installed and editor running. Otherwise text edits + headless validation.
 - **vfxsmith / almighty-3d** — remote services, disabled until auth works (vfxsmith OAuth/credits, almighty-3d challenge handshake).
 - Use the narrowest server set that solves the task; never enable every tool group for a small edit.

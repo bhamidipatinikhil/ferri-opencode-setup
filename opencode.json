@@ -94,6 +94,10 @@
         "type": "local",
         "command": ["basemind", "mcp"],
         "disabled": false
+      },
+      "camoufox": {
+        "type": "local",
+        "command": ["npx", "-y", "camoufox-mcp-server@latest"]
       }
     }
   },

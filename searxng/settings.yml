@@ -1,0 +1,30 @@
+# SearXNG local settings overlay. The base image defaults apply for everything
+# not set here (use_default_settings: true). Managed by the opencode setup;
+# see docs/agent-modes.md research stack notes.
+use_default_settings: true
+
+search:
+  formats:
+    - html
+    - json
+
+server:
+  secret_key: "268f31ad7a1a487cdccc81a0c16dfbf18357ddf33cb7c38e121cf7ff9149d6d3"
+  # Localhost-only discovery traffic from this machine; disable the bot
+  # limiter so OpenCode searches are never throttled as bot traffic.
+  limiter: false
+  image_proxy: true
+
+# Enable the main public engines (disabled by default in stock settings
+# for some of these). Keep the set small and reliable.
+engines:
+  - name: duckduckgo
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: google
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: wikipedia
+    disabled: false
