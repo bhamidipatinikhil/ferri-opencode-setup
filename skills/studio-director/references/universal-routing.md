@@ -21,8 +21,8 @@ Agent roles: orchestrator, designer, explorer, fixer, oracle, observer. Model na
 | DEVOPS-CLOUD | `devops-category-pointer`, `cloud-category-pointer` | `automation-category-pointer`, `reliability-category-pointer`, `orchestration-category-pointer` | exa for provider docs; local shell | orchestrator | beam high |
 | SECURITY-REVIEW | `security-review`, `code-reviewer` | `sharp-edges`, `security-category-pointer`, `pentest-tools-category-pointer`, `requesting-code-review` pattern | none (read-only diff) | oracle | deepseek max |
 | DATA-AI-ML | `data-category-pointer`, `ai-ml-category-pointer`, `ai-agents-category-pointer` | `data-ai-category-pointer`, `data-science-category-pointer`, `ml-ops-category-pointer`, `research-category-pointer` | donsetch/exa/context7 | oracle | deepseek high |
-| DOCS-RESEARCH | `docs-researcher`, `research` (plugin) | `company-research`, `search` (exa skill), `context-manager` | `websearch` (self-hosted SearXNG) → donsetch → exa → browsermcp/playwright | explorer | hy4 low; subq high for huge docs |
-| COMPANY-LEADS | `company-research`, `lead-generation` | `business-category-pointer`, `marketing-category-pointer`, `seo-category-pointer` | `websearch` (SearXNG) or exa search skill; donsetch fetch | explorer | hy4 low |
+| DOCS-RESEARCH | `docs-researcher`, `research` (plugin) | `company-research`, `search` (exa skill), `context-manager` | tiered research ladder (below): T0 `websearch` (SearXNG) → T1 donsetch/exa single-fetch → T2 `tools/deep_crawl.py` site crawl → T3 `deep_crawl.py --stealth` | explorer | hy4 low; subq high for huge docs |
+| COMPANY-LEADS | `company-research`, `lead-generation` | `business-category-pointer`, `marketing-category-pointer`, `seo-category-pointer` | `websearch` (SearXNG) or exa search skill; donsetch fetch; `deep_crawl.py` for multi-page company-site pulls | explorer | hy4 low |
 | CONTENT-MEDIA | `media-category-pointer`, `content-category-pointer`, `design-category-pointer` | `create-game-assets`, `pixelforge`, `writing-category-pointer` | pixelforge for PNG; playwright for capture | designer | muse high |
 | APP-BUILD | `app-builder-category-pointer`, `mobile-category-pointer`, `productivity-category-pointer` | `project-management-category-pointer`, `writing-plans` | playwright/browsermcp as needed | orchestrator | beam high |
 | AUDIO-NONGAME | `audio-design`, `game-audio-mixdown` | `godot-audio` (bus technique only), `media-category-pointer` | mixdown MCP → WAV/OGG + audition | fixer | muse medium |
@@ -34,8 +34,17 @@ Agent roles: orchestrator, designer, explorer, fixer, oracle, observer. Model na
 | SKILL-AUTHORING | `opencode-skill-creator`, `skill-authoring-category-pointer` | `writing-skills`, `writing-for-agents` (plugin if present), `code-reviewer` | none | orchestrator | muse high |
 | AGENT-SYSTEM | `agent-orchestration-category-pointer`, `agent-persona-category-pointer`, `agent-tooling-category-pointer` | `orchestration-category-pointer`, `workflow-category-pointer`, `context-manager` | none | orchestrator | deepseek high |
 
-## Fallback rules (mirror game director)
+## Tiered research ladder (DOCS-RESEARCH / COMPANY-LEADS)
 
+Escalate only when the lower tier fails. All tiers target the repo venv `~/.local/share/opencode-research-venv` (NixOS: prefix browser launches with `LD_LIBRARY_PATH=$HOME/.nix-profile/lib:/run/current-system/sw/lib`).
+
+- **T0 instant:** `websearch` (self-hosted SearXNG at `SEARXNG_URL`, default `http://127.0.0.1:8080`) for link discovery; single-page reads via donsetch `web_fetch` or exa fetch.
+- **T1 single-fetch:** `browsermcp` (user's Chrome) or `playwright` snapshot for one JS-heavy page; `camoufox` MCP only when T0/T1 hits bot checks.
+- **T2 site crawl:** `tools/deep_crawl.py` standard engine (Crawlee PlaywrightCrawler, headless Chromium, same-hostname + `--allow-pattern`, cap `--max-pages 15`, `--concurrency 2`). Output: per-page `NN-slug.md` + `_index.md` manifest in the given `--out-dir`.
+- **T3 stealth crawl:** same tool with `--stealth` (Camoufox `AsyncNewBrowser` + semaphore BFS, depth 2). Use for anti-bot, fingerprinting, or login-wall-adjacent public pages. Never for paywalled content or credential-gated flows without explicit user approval.
+- **Evidence rule:** every tier writes its artifact path into the report (search query + hit count for T0, fetched URL for T1, `_index.md` path + page count for T2/T3).
+
+## Fallback rules (mirror game director)
 - **MCP/server not connected:** use the fallback in `toolchain.md` (e.g. Tiled files as text, docs via the other search server, screenshots via the other browser tool).
 - **Specialized skill missing:** fall back to the pointer category + `docs-researcher`, and say what was missing.
 - **Pointer vault expansion:** open `skill-libraries/<group>/` (108 groups, ~2604 skills) only when the pointer description is insufficient; load at most 2–3 vault skills per task.

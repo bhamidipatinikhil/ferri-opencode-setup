@@ -1,0 +1,6 @@
+# Runtime state — never commit
+storage/
+tools/__pycache__/
+opencode-notifier-state.json
+opencode-skill-creator-update-check.json
+*.log
